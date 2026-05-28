@@ -1,26 +1,88 @@
-# Webpack React Todo
+# React + Webpack Todo (GraphQL, JWT Auth)
 
-A professional, from-scratch Todo application built to master the React ecosystem and Webpack build pipeline.
+A from-scratch Todo application built with React and Webpack (no CRA/Next.js) and a Django + Strawberry GraphQL backend. Includes production-grade authentication flows (JWT), password reset/confirm, change password, and Apollo Client caching.
 
-## 🔍 Overview
-This project is a deep dive into manual frontend configuration. Instead of using pre-configured tools like Create React App (CRA) or Next.js, this repository demonstrates how to set up a modern React environment from the ground up using Webpack 5.
+## Overview
+This repository demonstrates how to build a modern React application without scaffolding tools, while connecting it to a GraphQL backend securely.
 
-## 🛠️ Tech Stack
-- **Library:** React.js
-- **Bundler:** Webpack 5
-- **Transpiler:** Babel
-- **API:** [FakeQL](https://fakeql.com/) (GraphQL/REST)
-- **State Management:** React Hooks
+Instead of relying on pre-configured frameworks, we manually configured:
+- Webpack 5 build pipeline
+- Babel transpilation
+- Tailwind CSS integration
+- Apollo Client for GraphQL data-fetching and caching
 
-## 🚀 Key Features
-- Manual Webpack & Babel configuration.
-- Integration with FakeQL for persistent data.
-- Hot Module Replacement (HMR) for better DX.
-- Optimized production builds.
+On the backend, we built a GraphQL API with Django + Strawberry, including JWT-based authentication and secure CORS/CSRF handling suitable for SPA frontends.
 
-## 🏗️ Development
-*(Instructions will be updated as we progress through the setup)*
+## Key Features
+- Todo CRUD (create, list, toggle, delete) via GraphQL
+- Authentication (JWT)
+  - Register
+  - Login
+  - Logout
+  - Me query (profile header: username/email)
+- Password flows
+  - Request password reset (email with UID + token)
+  - Confirm password reset (set new password)
+  - Change password (requires old password, returns a fresh token)
+- Secure integration
+  - CORS allowed origins configured
+  - CSRF strategy aligned with JWT for `/graphql/`
+- Apollo Client caching and request lifecycle handling
 
-1. Clone the repository.
-2. Install dependencies: `npm install`
-3. Start development server: `npm start`
+## Tech Stack
+Frontend
+- React
+- Webpack 5
+- Babel
+- Tailwind CSS
+- Apollo Client (GraphQL)
+
+Backend
+- Django
+- Strawberry GraphQL
+- JWT authentication
+
+## Project Structure (high level)
+- `frontend/` React + Webpack app
+- `backend/` Django + Strawberry GraphQL API
+
+## Getting Started
+
+### Prerequisites
+- Node.js (LTS recommended)
+- Python 3.10+ (recommended)
+- pip / virtualenv
+
+### Frontend
+```bash
+cd frontend
+npm install
+npm start
+```
+
+
+## Backend
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+
+#### Environment Notes
+- JWT token is stored in localStorage on the frontend.
+- GraphQL endpoint is served at /graphql/.
+- CORS/CSRF settings are configured to support a separate frontend dev server origin.
+
+
+#### Why this repo exists
+###### This project is the final exercise of an advanced React/Next.js track, intentionally avoiding CRA and Next.js to strengthen fundamentals:
+
+- manual bundling
+- app architecture
+- GraphQL client/server integration
+- real-world auth flows
+

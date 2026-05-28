@@ -1,4 +1,4 @@
-// .babelrc
+// frontend\.babelrc
 {
   "presets": [
     ["@babel/preset-env", { "modules": "auto" }],

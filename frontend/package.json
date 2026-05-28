@@ -21,8 +21,11 @@
   },
   "homepage": "https://github.com/pooryafayazi/Webpack-React-Todo#readme",
   "dependencies": {
+    "@apollo/client": "^3.11.0",
+    "graphql": "^16.8.0",
     "react": "^19.2.6",
-    "react-dom": "^19.2.6"
+    "react-dom": "^19.2.6",
+    "react-router-dom": "^7.16.0"
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",
